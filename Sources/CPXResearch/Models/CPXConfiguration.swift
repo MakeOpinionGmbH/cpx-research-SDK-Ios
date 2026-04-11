@@ -202,7 +202,7 @@ public struct CPXConfiguration {
             URLQueryItem(name: Const.text, value: style.text),
             URLQueryItem(name: Const.textSize, value: String(style.textSize * Int(UIScreen.main.scale))),
             URLQueryItem(name: Const.sdk, value: "ios"),
-            URLQueryItem(name: Const.sdkVersion, value: "1.6.0"),
+            URLQueryItem(name: Const.sdkVersion, value: "1.6.1"),
             URLQueryItem(name: Const.secureHash, value: CPXHash.md5(string: "\(extUserId)-\(secureHash)"))
         ]
         if let email = email {
@@ -250,7 +250,7 @@ public struct CPXConfiguration {
         self.subid1 = subId1
         self.subid2 = subId2
         if let extra = extraInfo {
-            self.extraInfo = Array(extra.prefix(upTo: 10))
+            self.extraInfo = Array(extra.prefix(10))
         } else {
             self.extraInfo = nil
         }

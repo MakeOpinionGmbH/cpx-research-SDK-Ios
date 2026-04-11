@@ -50,7 +50,7 @@ public final class CPXLegacyConfiguration: NSObject {
         self.subid1 = subId1
         self.subid2 = subId2
         if let extra = extraInfo {
-            self.extraInfo = Array(extra.prefix(upTo: 10))
+            self.extraInfo = Array(extra.prefix(10))
         } else {
             self.extraInfo = nil
         }
