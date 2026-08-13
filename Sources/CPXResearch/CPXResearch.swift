@@ -184,7 +184,7 @@ final public class CPXResearch: NSObject {
         }
         webView.open(on: viewController,
                      for: url,
-                     buttons: [.help, .settings, .safari, .home, .close],
+                     buttons: config.allowedButtonsForSurveyList,
                      progressColor: color)
         delegate?.onSurveysDidOpen()
         self.delegates.allObjects.forEach({ $0.onSurveysDidOpen() })
@@ -215,7 +215,7 @@ final public class CPXResearch: NSObject {
             }
             webView.open(on: viewController,
                          for: url,
-                         buttons: [.help, .settings, .safari, .close],
+                         buttons: config.allowedButtonsForSurvey,
                          progressColor: color)
         }
 
@@ -351,9 +351,7 @@ extension CPXResearch: WKNavigationDelegate, CPXWebViewDelegate {
         decisionHandler(.allow)
     }
 
-    func onInfoTapped() {
-        print("show info")
-    }
+    func onInfoTapped() { } // .info is unused, empty on purpose
 
     func onSettingsTapped() {
         if let viewController = webViewController?.presentedViewController {

@@ -174,6 +174,28 @@ public struct CPXConfiguration {
             }
         }
     }
+    
+    public struct CPXWebViewConfiguration {
+        let allowHelpButton: Bool
+        let allowInfoButton: Bool
+        let allowSettingsButton: Bool
+        let allowHomeButton: Bool
+        let allowSafariButton: Bool
+        
+        public init(
+            allowHelpButton: Bool = true,
+            allowInfoButton: Bool = true,
+            allowSettingsButton: Bool = true,
+            allowHomeButton: Bool = true,
+            allowSafariButton: Bool = true
+        ) {
+            self.allowHelpButton = allowHelpButton
+            self.allowInfoButton = allowInfoButton
+            self.allowSettingsButton = allowSettingsButton
+            self.allowHomeButton = allowHomeButton
+            self.allowSafariButton = allowSafariButton
+        }
+    }
 
     let appId: String
     let extUserId: String
@@ -185,6 +207,8 @@ public struct CPXConfiguration {
     let subid1: String?
     let subid2: String?
     let extraInfo: [String]?
+    
+    let webViewConfiguration: CPXWebViewConfiguration
 
     var queryItems: [URLQueryItem] {
         var result = [
@@ -202,7 +226,7 @@ public struct CPXConfiguration {
             URLQueryItem(name: Const.text, value: style.text),
             URLQueryItem(name: Const.textSize, value: String(style.textSize * Int(UIScreen.main.scale))),
             URLQueryItem(name: Const.sdk, value: "ios"),
-            URLQueryItem(name: Const.sdkVersion, value: "1.6.1"),
+            URLQueryItem(name: Const.sdkVersion, value: "1.8.0"),
             URLQueryItem(name: Const.secureHash, value: CPXHash.md5(string: "\(extUserId)-\(secureHash)"))
         ]
         if let email = email {
@@ -222,6 +246,25 @@ public struct CPXConfiguration {
 
         return result
     }
+    
+    var allowedButtonsForSurveyList: [CPXWebView.ButtonType] {
+        var buttons = [CPXWebView.ButtonType]()
+        if webViewConfiguration.allowHelpButton { buttons.append(.help) }
+        if webViewConfiguration.allowSettingsButton { buttons.append(.settings) }
+        if webViewConfiguration.allowSafariButton { buttons.append(.safari) }
+        if webViewConfiguration.allowHomeButton { buttons.append(.home) }
+        buttons.append(.close)
+        return buttons
+    }
+    
+    var allowedButtonsForSurvey: [CPXWebView.ButtonType] {
+        var buttons = [CPXWebView.ButtonType]()
+        if webViewConfiguration.allowHelpButton { buttons.append(.help) }
+        if webViewConfiguration.allowSettingsButton { buttons.append(.settings) }
+        if webViewConfiguration.allowSafariButton { buttons.append(.safari) }
+        buttons.append(.close)
+        return buttons
+    }
 
     /// Initialize a new instance of the configuration.
     /// - Parameters:
@@ -233,15 +276,19 @@ public struct CPXConfiguration {
     ///   - subId2: An optional sub id 2 parameter that will be send with each request (if set).
     ///   - extraInfo: An optional (up to 10 entries) array of additional debug/support information that will be send with each request.
     ///   - style: The style configuration.
-    public init(appId: String,
-                extUserId: String,
-                secureHash: String,
-                email: String? = nil,
-                subId1: String? = nil,
-                subId2: String? = nil,
-                extraInfo: [String]? = nil,
-                style: CPXStyleConfiguration,
-                customConfirmCloseDialogTexts: CPXCustomConfirmDialogTexts? = .default) {
+    ///   - webViewConfiguration: A configuration which buttons are allowed when showing web views like survey list or a survey.
+    public init(
+        appId: String,
+        extUserId: String,
+        secureHash: String,
+        email: String? = nil,
+        subId1: String? = nil,
+        subId2: String? = nil,
+        extraInfo: [String]? = nil,
+        style: CPXStyleConfiguration,
+        customConfirmCloseDialogTexts: CPXCustomConfirmDialogTexts? = .default,
+        webViewConfiguration: CPXWebViewConfiguration = .init()
+    ) {
         self.appId = appId
         self.extUserId = extUserId
         self.secureHash = secureHash
@@ -255,6 +302,7 @@ public struct CPXConfiguration {
             self.extraInfo = nil
         }
         self.customConfirmDialogTexts = customConfirmCloseDialogTexts
+        self.webViewConfiguration = webViewConfiguration
     }
 }
 #endif

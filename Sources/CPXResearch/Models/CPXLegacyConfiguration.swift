@@ -22,6 +22,8 @@ public final class CPXLegacyConfiguration: NSObject {
     let subid1: String?
     let subid2: String?
     let extraInfo: [String]?
+    
+    let webViewConfiguration: CPXLegacyWebViewConfiguration
 
     /// Initialize a new instance of the configuration.
     /// - Parameters:
@@ -33,15 +35,19 @@ public final class CPXLegacyConfiguration: NSObject {
     ///   - subId2: An optional sub id 2 parameter that will be send with each request (if set).
     ///   - extraInfo: An optional (up to 10 entries) array of additional debug/support information that will be send with each request.
     ///   - style: The style configuration.
+    ///   - webViewConfiguration: A configuration which buttons are allowed when showing web views like survey list or a survey.
     @objc
-    public init(appId: String,
-                extUserId: String,
-                secureHash: String,
-                email: String? = nil,
-                subId1: String? = nil,
-                subId2: String? = nil,
-                extraInfo: [String]? = nil,
-                style: CPXLegacyStyleConfiguration) {
+    public init(
+        appId: String,
+        extUserId: String,
+        secureHash: String,
+        email: String? = nil,
+        subId1: String? = nil,
+        subId2: String? = nil,
+        extraInfo: [String]? = nil,
+        style: CPXLegacyStyleConfiguration,
+        webViewConfiguration: CPXLegacyWebViewConfiguration = .init()
+    ) {
         self.appId = appId
         self.extUserId = extUserId
         self.secureHash = secureHash
@@ -54,17 +60,21 @@ public final class CPXLegacyConfiguration: NSObject {
         } else {
             self.extraInfo = nil
         }
+        self.webViewConfiguration = webViewConfiguration
     }
-
+    
     func asStruct() -> CPXConfiguration {
-        CPXConfiguration(appId: appId,
-                         extUserId: extUserId,
-                         secureHash: secureHash,
-                         email: email,
-                         subId1: subid1,
-                         subId2: subid2,
-                         extraInfo: extraInfo,
-                         style: style.asStruct())
+        CPXConfiguration(
+            appId: appId,
+            extUserId: extUserId,
+            secureHash: secureHash,
+            email: email,
+            subId1: subid1,
+            subId2: subid2,
+            extraInfo: extraInfo,
+            style: style.asStruct(),
+            webViewConfiguration: webViewConfiguration.asStruct()
+        )
     }
 }
 
@@ -147,4 +157,40 @@ public final class CPXLegacyStyleConfiguration: NSObject {
         }
     }
 }
+
+@objc
+public final class CPXLegacyWebViewConfiguration: NSObject {
+    let allowHelpButton: Bool
+    let allowInfoButton: Bool
+    let allowSettingsButton: Bool
+    let allowHomeButton: Bool
+    let allowSafariButton: Bool
+    
+    @objc
+    public init(
+        allowHelpButton: Bool = true,
+        allowInfoButton: Bool = true,
+        allowSettingsButton: Bool = true,
+        allowHomeButton: Bool = true,
+        allowSafariButton: Bool = true
+    ) {
+        self.allowHelpButton = allowHelpButton
+        self.allowInfoButton = allowInfoButton
+        self.allowSettingsButton = allowSettingsButton
+        self.allowHomeButton = allowHomeButton
+        self.allowSafariButton = allowSafariButton
+    }
+    
+    func asStruct() -> CPXConfiguration.CPXWebViewConfiguration {
+        .init(
+            allowHelpButton: allowHelpButton,
+            allowInfoButton: allowInfoButton,
+            allowSettingsButton: allowSettingsButton,
+            allowHomeButton: allowHomeButton,
+            allowSafariButton: allowSafariButton
+        )
+    }
+}
+
+
 #endif
