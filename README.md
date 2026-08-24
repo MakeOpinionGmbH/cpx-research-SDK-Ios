@@ -63,10 +63,21 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
         backgroundColor: "#ffaf20",
         roundedCorners: true)
 
-    let config = CPXConfiguration(appId: "<Your app id>",
-                                    extUserId: "<Your external user id>",
-                                    secureHash: "<Your secure hash>",
-                                    style: style)
+    let webViewConfiguration = CPXConfiguration.CPXWebViewConfiguration(
+            allowHelpButton: true, // allows the help button to be visible when show the survey list or a specific survey
+            allowSettingsButton: true, // allows the settings button to be visible when show the survey list or a specific survey
+            allowHomeButton: true, // allows the home button to be visible when show the survey list or a specific survey
+            allowSafariButton: true, // allows the Safari button to be visible when show the survey list or a specific survey
+            showCloseConfirmation: .survey_and_surveylist // when to show a confirmation dialog when the user wants to exit a webview
+        )
+        
+    let config = CPXConfiguration(
+        appId: "<Your app id>",
+        extUserId: "<Your external user id>",
+        secureHash: "<Your secure hash>",
+        style: style,
+        webViewConfiguration: webViewConfiguration
+    )
 
     CPXResearch.setup(with: config)
 
