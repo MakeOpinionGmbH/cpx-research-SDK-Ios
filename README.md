@@ -221,6 +221,15 @@ Enter the following code early in your App's life cycle, for example in the AppD
                                           backgroundColor:@"#ffaf20"
                                            roundedCorners:YES];
 
+    CPXLegacyWebViewConfiguration* webConfig =
+    [[CPXLegacyWebViewConfiguration alloc]
+     initWithAllowHelpButton:YES
+     allowInfoButton:YES
+     allowSettingsButton:YES
+     allowHomeButton:YES
+     allowSafariButton:YES
+     showCloseConfirmation:CloseConfirmationDialogSurvey_and_surveylist];
+
     CPXLegacyConfiguration* config =
     [[CPXLegacyConfiguration alloc] initWithAppId:@"<Your app id>"
                                         extUserId:@"<Your external user id>"
@@ -229,7 +238,8 @@ Enter the following code early in your App's life cycle, for example in the AppD
                                            subId1:nil
                                            subId2:nil
                                         extraInfo:nil
-                                            style:style];
+                                            style:style
+                             webViewConfiguration:webConfig];
     [CPXResearch setupWith:config];
 
     return YES;

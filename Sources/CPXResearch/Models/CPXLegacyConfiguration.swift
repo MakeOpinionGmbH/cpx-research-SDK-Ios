@@ -165,6 +165,7 @@ public final class CPXLegacyWebViewConfiguration: NSObject {
     let allowSettingsButton: Bool
     let allowHomeButton: Bool
     let allowSafariButton: Bool
+    let showCloseConfirmation: CloseConfirmationDialog
     
     @objc
     public init(
@@ -172,13 +173,15 @@ public final class CPXLegacyWebViewConfiguration: NSObject {
         allowInfoButton: Bool = true,
         allowSettingsButton: Bool = true,
         allowHomeButton: Bool = true,
-        allowSafariButton: Bool = true
+        allowSafariButton: Bool = true,
+        showCloseConfirmation: CloseConfirmationDialog = .survey_and_surveylist
     ) {
         self.allowHelpButton = allowHelpButton
         self.allowInfoButton = allowInfoButton
         self.allowSettingsButton = allowSettingsButton
         self.allowHomeButton = allowHomeButton
         self.allowSafariButton = allowSafariButton
+        self.showCloseConfirmation = showCloseConfirmation
     }
     
     func asStruct() -> CPXConfiguration.CPXWebViewConfiguration {
@@ -187,8 +190,23 @@ public final class CPXLegacyWebViewConfiguration: NSObject {
             allowInfoButton: allowInfoButton,
             allowSettingsButton: allowSettingsButton,
             allowHomeButton: allowHomeButton,
-            allowSafariButton: allowSafariButton
+            allowSafariButton: allowSafariButton,
+            showCloseConfirmation: showCloseConfirmation.toSwiftEnum()
         )
+    }
+    
+    @objc public enum CloseConfirmationDialog: Int {
+        case survey_and_surveylist
+        case survey_only
+        case never
+        
+        func toSwiftEnum() -> CPXConfiguration.CPXWebViewConfiguration.CloseConfirmationDialog {
+            switch self {
+            case .survey_and_surveylist: .survey_and_surveylist
+            case .survey_only: .survey_only
+            case .never: .never
+            }
+        }
     }
 }
 

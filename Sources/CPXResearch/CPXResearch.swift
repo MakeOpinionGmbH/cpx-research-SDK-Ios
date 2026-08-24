@@ -377,10 +377,19 @@ extension CPXResearch: WKNavigationDelegate, CPXWebViewDelegate {
         }
     }
 
-    func showConfirmDialogBeforeClose(onResult: @escaping ((_ canClose: Bool) -> Void)) {
-        if let dialog = CPXResearch.configuration?.customConfirmDialogTexts,
-           let viewController = webViewController?.presentedViewController,
-           viewController.presentedViewController == nil {
+    func showConfirmDialogBeforeClose(from currentSite: CPXWebView.CurrentSite, onResult: @escaping ((_ canClose: Bool) -> Void)) {
+        guard let config = CPXResearch.configuration,
+              let dialog = config.customConfirmDialogTexts,
+              let viewController = webViewController?.presentedViewController,
+              viewController.presentedViewController == nil else {
+            onResult(true)
+            return
+        }
+        
+        switch (currentSite, config.webViewConfiguration.showCloseConfirmation) {
+        case (_, .never), (.other, _), (.surveyList, .survey_only):
+            onResult(true)
+        case (.survey, .survey_only), (.survey, .survey_and_surveylist), (.surveyList, .survey_and_surveylist):
             let alert = UIAlertController(title: dialog.title,
                                           message: dialog.msg,
                                           preferredStyle: UIAlertController.Style.alert)
@@ -392,10 +401,8 @@ extension CPXResearch: WKNavigationDelegate, CPXWebViewDelegate {
                                           style: UIAlertAction.Style.cancel) { _ in
                 onResult(false)
             })
-
+            
             viewController.present(alert, animated: true, completion: nil)
-        } else {
-            onResult(true)
         }
     }
 

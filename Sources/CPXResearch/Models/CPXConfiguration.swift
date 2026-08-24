@@ -181,19 +181,28 @@ public struct CPXConfiguration {
         let allowSettingsButton: Bool
         let allowHomeButton: Bool
         let allowSafariButton: Bool
+        let showCloseConfirmation: CloseConfirmationDialog
         
         public init(
             allowHelpButton: Bool = true,
             allowInfoButton: Bool = true,
             allowSettingsButton: Bool = true,
             allowHomeButton: Bool = true,
-            allowSafariButton: Bool = true
+            allowSafariButton: Bool = true,
+            showCloseConfirmation: CloseConfirmationDialog = .survey_and_surveylist
         ) {
             self.allowHelpButton = allowHelpButton
             self.allowInfoButton = allowInfoButton
             self.allowSettingsButton = allowSettingsButton
             self.allowHomeButton = allowHomeButton
             self.allowSafariButton = allowSafariButton
+            self.showCloseConfirmation = showCloseConfirmation
+        }
+        
+        public enum CloseConfirmationDialog {
+            case survey_and_surveylist
+            case survey_only
+            case never
         }
     }
 
@@ -226,7 +235,7 @@ public struct CPXConfiguration {
             URLQueryItem(name: Const.text, value: style.text),
             URLQueryItem(name: Const.textSize, value: String(style.textSize * Int(UIScreen.main.scale))),
             URLQueryItem(name: Const.sdk, value: "ios"),
-            URLQueryItem(name: Const.sdkVersion, value: "1.8.0"),
+            URLQueryItem(name: Const.sdkVersion, value: "1.8.3"),
             URLQueryItem(name: Const.secureHash, value: CPXHash.md5(string: "\(extUserId)-\(secureHash)"))
         ]
         if let email = email {

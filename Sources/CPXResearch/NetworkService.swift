@@ -10,9 +10,9 @@ import Foundation
 final class NetworkService {
     private let imageCache = NetworkCache()
 
-    private let surveyListBaseUrl = "https://offers.cpx-research.com/index.php"
-    private let baseUrl = "https://live-api.cpx-research.com/api/get-surveys.php"
-    private let imageBaseUrl = "https://dyn-image.cpx-research.com/image"
+    static let surveyListBaseUrl = "https://offers.cpx-research.com/index.php"
+    private static let baseUrl = "https://live-api.cpx-research.com/api/get-surveys.php"
+    private static let imageBaseUrl = "https://dyn-image.cpx-research.com/image"
 
     enum ApiError: Error {
         case noDataReceived
@@ -27,7 +27,7 @@ final class NetworkService {
             queryItems.append(URLQueryItem(name: Const.surveyId, value: surveyId))
         }
 
-        var urlComps = URLComponents(string: surveyListBaseUrl)
+        var urlComps = URLComponents(string: NetworkService.surveyListBaseUrl)
         urlComps?.queryItems = queryItems
 
         guard let url = urlComps?.url else { return nil }
@@ -39,7 +39,7 @@ final class NetworkService {
         queryItems.append(URLQueryItem(name: Const.noClose, value: String(true)))
         queryItems.append(URLQueryItem(name: Const.site, value: "settings-webview"))
 
-        var urlComps = URLComponents(string: surveyListBaseUrl)
+        var urlComps = URLComponents(string: NetworkService.surveyListBaseUrl)
         urlComps?.queryItems = queryItems
 
         guard let url = urlComps?.url else { return nil }
@@ -51,7 +51,7 @@ final class NetworkService {
         queryItems.append(URLQueryItem(name: Const.noClose, value: String(true)))
         queryItems.append(URLQueryItem(name: Const.site, value: "help"))
 
-        var urlComps = URLComponents(string: surveyListBaseUrl)
+        var urlComps = URLComponents(string: NetworkService.surveyListBaseUrl)
         urlComps?.queryItems = queryItems
 
         guard let url = urlComps?.url else { return nil }
@@ -68,7 +68,7 @@ final class NetworkService {
         if let additionalItems = additionalQueryItems {
             queryItems.append(contentsOf: additionalItems)
         }
-        var urlComps = URLComponents(string: baseUrl)
+        var urlComps = URLComponents(string: NetworkService.baseUrl)
         urlComps?.queryItems = queryItems
 
         guard let url = urlComps?.url else { return }
@@ -103,7 +103,7 @@ final class NetworkService {
                          onCompletion: @escaping ((Result<ResponseModel, Error>) -> Void)) {
         let queryItems = config.queryItems
 
-        var urlComps = URLComponents(string: imageBaseUrl)
+        var urlComps = URLComponents(string: NetworkService.imageBaseUrl)
         urlComps?.queryItems = queryItems
 
         guard let url = urlComps?.url else { return }

@@ -15,7 +15,10 @@ protocol CPXWebViewDelegate {
     func onInfoTapped()
     func onSettingsTapped()
 
-    func showConfirmDialogBeforeClose(onResult: @escaping ((_ canClose: Bool) -> Void))
+    func showConfirmDialogBeforeClose(
+        from currentSite: CPXWebView.CurrentSite,
+        onResult: @escaping ((_ canClose: Bool) -> Void)
+    )
     func didClose(_ viewController: UIViewController)
 }
 
@@ -37,6 +40,7 @@ final class CPXWebView: WKWebView {
     private weak var viewController: UIViewController?
     private var observation: NSKeyValueObservation? = nil
     private weak var progressView: UIProgressView?
+    private var currentSite = CurrentSite.other
 
     var onCloseAction: (() -> Void)?
     
@@ -151,6 +155,21 @@ final class CPXWebView: WKWebView {
             request.httpBody = body
         }
         load(request)
+        detectCurrentSite(url.absoluteString)
+    }
+    
+    private func detectCurrentSite(_ url: String) {
+        if url.contains(NetworkService.surveyListBaseUrl) {
+            if url.contains("site=") {
+                currentSite = .other
+            } else if url.contains("survey_id") {
+                currentSite = .survey
+            } else {
+                currentSite = .surveyList
+            }
+        } else {
+            currentSite = .other
+        }
     }
 
     private func createIcon(withImage imageName: String,
@@ -194,7 +213,7 @@ final class CPXWebView: WKWebView {
         switch ivTag {
         case .close:
             if let delegate = delegate {
-                delegate.showConfirmDialogBeforeClose { [weak self] canClose in
+                delegate.showConfirmDialogBeforeClose(from: currentSite) { [weak self] canClose in
                     guard let self = self else { return }
                     if canClose {
                         if let vc = self.viewController,
@@ -239,11 +258,20 @@ final class CPXWebView: WKWebView {
             }
         }
     }
+    
+    enum CurrentSite {
+        case survey
+        case surveyList
+        case other
+    }
 }
 
 extension CPXWebView: WKUIDelegate, WKNavigationDelegate {
     func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration, for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
         webView.load(navigationAction.request)
+        if let url = navigationAction.request.url?.absoluteString {
+            detectCurrentSite(url)
+        }
         return nil
     }
 
@@ -262,6 +290,9 @@ extension CPXWebView: WKUIDelegate, WKNavigationDelegate {
             delegate.webView?(webView, decidePolicyFor: navigationAction, decisionHandler: decisionHandler)
         } else {
             decisionHandler(.allow)
+            if let url = navigationAction.request.url?.absoluteString {
+                detectCurrentSite(url)
+            }
         }
     }
 }
