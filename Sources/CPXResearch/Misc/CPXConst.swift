@@ -1,10 +1,4 @@
-//
-//  File.swift
-//  
-//
-//  Created by Daniel Fredrich on 09.02.21.
-//
-
+#if canImport(UIKit)
 import Foundation
 import UIKit
 
@@ -44,4 +38,13 @@ enum Const {
     static let sdkVersion = "sdk_version"
 
     static let cardMargins = UIEdgeInsets(top: 0, left: 2, bottom: 0, right: 2)
+
+    static let birthDay = "birthday_day"
+    static let birthMonth = "birthday_month"
+    static let birthYear = "birthday_year"
+    static let gender = "gender"
+    static let userCountryCode = "user_country_code"
+    static let zipCode = "zip_code"
+
 }
+#endif

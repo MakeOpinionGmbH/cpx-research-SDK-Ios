@@ -1,10 +1,3 @@
-//
-//  File.swift
-//  
-//
-//  Created by Daniel Fredrich on 07.10.21.
-//
-
 import Foundation
 import UIKit
 

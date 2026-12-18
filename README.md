@@ -70,11 +70,19 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
             allowSafariButton: true, // allows the Safari button to be visible when show the survey list or a specific survey
             showCloseConfirmation: .survey_and_surveylist // when to show a confirmation dialog when the user wants to exit a webview
         )
+    // Optional, adding additional user information
+    let userInformation = CPXConfiguration.CPXUserInformation(
+        birthdate: .distantPast, // birthdate of the user, can contain day, month, year
+        gender: .male, // the gender
+        country: "us", // the country
+        zip: "test" //the zip code
+    )
         
     let config = CPXConfiguration(
         appId: "<Your app id>",
         extUserId: "<Your external user id>",
         secureHash: "<Your secure hash>",
+        userInformation: userInformation,
         style: style,
         webViewConfiguration: webViewConfiguration
     )
@@ -131,6 +139,19 @@ Mark a transaction as paid
 ```swift
     CPXResearch.shared.markTransactionAsPaid(withId: transactionId,
                                              messageId: messageId)
+```
+
+Update/Set the user information during run time (e.g. the user changed his profile)
+
+```swift
+    CPXResearch.shared.updateUserInformation(
+        with: .init(
+            birthdate: .distantPast,
+            gender: .male,
+            country: "de",
+            zip: "12345"
+        )
+    )
 ```
 
 ## Implement the delegate callbacks swift
@@ -300,6 +321,12 @@ Mark a transaction as paid
 
 ```objc
     [CPXResearch.shared markTransactionAsPaidWithId:transactionId messageId:messageId];
+```
+
+Update/Set the user information during run time (e.g. the user changed his profile)
+
+```objc
+    [CPXResearch.shared updateUserInformationWith:info];
 ```
 
 ## Implement the delegate callbacks objc

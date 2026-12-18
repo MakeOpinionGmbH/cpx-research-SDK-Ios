@@ -1,9 +1,3 @@
-//
-//  UIColor.swift
-//  
-//
-//  Created by Daniel Fredrich on 09.02.21.
-//
 #if canImport(UIKit)
 import UIKit
 

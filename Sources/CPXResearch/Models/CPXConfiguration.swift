@@ -1,9 +1,6 @@
 //
 //  CPXConfiguration.swift
 //  
-//
-//  Created by Daniel Fredrich on 10.02.21.
-//
 #if canImport(UIKit)
 import UIKit
 import Foundation
@@ -174,7 +171,64 @@ public struct CPXConfiguration {
             }
         }
     }
-    
+
+    public struct CPXUserInformation {
+        let birthdate: Date?
+        let gender: Gender?
+        let country: String?
+        let zip: String?
+
+        public enum Gender: String {
+            case female = "f"
+            case male = "m"
+        }
+
+        public init(
+            birthdate: Date? = nil,
+            gender: Gender? = nil,
+            country: String? = nil,
+            zip: String? = nil
+        ) {
+            self.birthdate = birthdate
+            self.gender = gender
+            self.country = country
+            self.zip = zip
+        }
+
+        func convertToQueryItems() -> [URLQueryItem] {
+            var result = [URLQueryItem]()
+            if let birthdate {
+                let components = Calendar.current.dateComponents([.day, .month, .year], from: birthdate)
+
+                if let day = components.day {
+                    result.append(URLQueryItem(name: Const.birthDay, value: String(day)))
+                }
+
+                if let month = components.month {
+                    result.append(URLQueryItem(name: Const.birthMonth, value: String(month)))
+                }
+
+                if let year = components.year {
+                    result.append(URLQueryItem(name: Const.birthYear, value: String(year)))
+                }
+            }
+
+            if let gender {
+                result.append(URLQueryItem(name: Const.gender, value: gender.rawValue))
+            }
+
+            if let country, country.count == 2 {
+                result.append(URLQueryItem(name: Const.userCountryCode, value: country.lowercased()))
+            }
+
+            if let zip {
+                result.append(URLQueryItem(name: Const.zipCode, value: zip))
+            }
+
+            return result
+        }
+    }
+
     public struct CPXWebViewConfiguration {
         let allowHelpButton: Bool
         let allowInfoButton: Bool
@@ -209,6 +263,7 @@ public struct CPXConfiguration {
     let appId: String
     let extUserId: String
     let secureHash: String
+    var userInformation: CPXUserInformation?
     var style: CPXStyleConfiguration
     let customConfirmDialogTexts: CPXCustomConfirmDialogTexts?
 
@@ -235,7 +290,7 @@ public struct CPXConfiguration {
             URLQueryItem(name: Const.text, value: style.text),
             URLQueryItem(name: Const.textSize, value: String(style.textSize * Int(UIScreen.main.scale))),
             URLQueryItem(name: Const.sdk, value: "ios"),
-            URLQueryItem(name: Const.sdkVersion, value: "1.8.3"),
+            URLQueryItem(name: Const.sdkVersion, value: "1.8.4"),
             URLQueryItem(name: Const.secureHash, value: CPXHash.md5(string: "\(extUserId)-\(secureHash)"))
         ]
         if let email = email {
@@ -251,6 +306,10 @@ public struct CPXConfiguration {
             for (index, value) in extra.enumerated() {
                 result.append(URLQueryItem(name: "\(Const.extraInfo)\(index + 1)", value: value))
             }
+        }
+
+        if let userInformation {
+            result.append(contentsOf: userInformation.convertToQueryItems())
         }
 
         return result
@@ -294,6 +353,7 @@ public struct CPXConfiguration {
         subId1: String? = nil,
         subId2: String? = nil,
         extraInfo: [String]? = nil,
+        userInformation: CPXUserInformation? = nil,
         style: CPXStyleConfiguration,
         customConfirmCloseDialogTexts: CPXCustomConfirmDialogTexts? = .default,
         webViewConfiguration: CPXWebViewConfiguration = .init()
@@ -312,6 +372,11 @@ public struct CPXConfiguration {
         }
         self.customConfirmDialogTexts = customConfirmCloseDialogTexts
         self.webViewConfiguration = webViewConfiguration
+        self.userInformation = userInformation
+    }
+
+    public mutating func updateUserInformation(with userInformation: CPXUserInformation?) {
+        self.userInformation = userInformation
     }
 }
 #endif

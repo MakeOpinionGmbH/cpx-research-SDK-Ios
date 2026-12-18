@@ -115,11 +115,29 @@ final public class CPXResearch: NSObject {
         }
     }
 
+    /// Updates the banner/notification that is shown in case of available surveys.
+    /// - Parameter newStyle: The new style information for the changed banner.
     @objc
     public func setStyle(_ newStyle: CPXLegacyStyleConfiguration) {
         setStyle(newStyle.asStruct())
     }
-    
+
+    /// Updates the user information that are sent along with survey requests
+    /// - Parameter userInformation: The new information that should be sent.
+    public func updateUserInformation(with userInformation: CPXConfiguration.CPXUserInformation) {
+        if var config = CPXResearch.configuration {
+            config.updateUserInformation(with: userInformation)
+            CPXResearch.configuration = config
+        }
+    }
+
+    /// Updates the user information that are sent along with survey requests
+    /// - Parameter userInformation: The new information that should be sent.
+    @objc
+    public func updateUserInformation(with userInformation: CPXLegacyUserInformation) {
+        updateUserInformation(with: userInformation.asStruct())
+    }
+
     /// Get a collection view that shows the survey items in a horizontal scroll view
     public func getCollectionView(configuration: CPXCardConfiguration,
                                   layout: UICollectionViewLayout? = nil) -> CPXResearchCards {

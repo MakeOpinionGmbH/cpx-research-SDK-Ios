@@ -1,10 +1,3 @@
-//
-//  UIView.swift
-//  
-//
-//  Created by Daniel Fredrich on 08.02.21.
-//
-
 #if canImport(UIKit)
 import Foundation
 import UIKit

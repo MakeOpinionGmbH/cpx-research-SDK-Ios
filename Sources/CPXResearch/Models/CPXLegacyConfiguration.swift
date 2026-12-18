@@ -22,7 +22,8 @@ public final class CPXLegacyConfiguration: NSObject {
     let subid1: String?
     let subid2: String?
     let extraInfo: [String]?
-    
+    let userInformation: CPXLegacyUserInformation?
+
     let webViewConfiguration: CPXLegacyWebViewConfiguration
 
     /// Initialize a new instance of the configuration.
@@ -45,6 +46,7 @@ public final class CPXLegacyConfiguration: NSObject {
         subId1: String? = nil,
         subId2: String? = nil,
         extraInfo: [String]? = nil,
+        userInformation: CPXLegacyUserInformation? = nil,
         style: CPXLegacyStyleConfiguration,
         webViewConfiguration: CPXLegacyWebViewConfiguration = .init()
     ) {
@@ -61,6 +63,7 @@ public final class CPXLegacyConfiguration: NSObject {
             self.extraInfo = nil
         }
         self.webViewConfiguration = webViewConfiguration
+        self.userInformation = userInformation
     }
     
     func asStruct() -> CPXConfiguration {
@@ -207,6 +210,54 @@ public final class CPXLegacyWebViewConfiguration: NSObject {
             case .never: .never
             }
         }
+    }
+}
+
+@objc
+public final class CPXLegacyUserInformation: NSObject {
+    let birthdate: NSDate?
+    let gender: Gender?
+    let country: String?
+    let zip: String?
+
+    @objc
+    public init(
+        birthdate: NSDate? = nil,
+        gender: Gender = .notSet,
+        country: String? = nil,
+        zip: String? = nil
+    ) {
+        self.birthdate = birthdate
+        self.gender = gender
+        self.country = country
+        self.zip = zip
+    }
+
+    @objc public enum Gender: Int {
+        case female
+        case male
+        case notSet
+
+        func toSwiftEnum() -> CPXConfiguration.CPXUserInformation.Gender? {
+            switch self {
+                case .female: .female
+                case .male: .male
+                case .notSet: nil
+            }
+        }
+    }
+
+    func asStruct() -> CPXConfiguration.CPXUserInformation {
+        var date: Date? = nil
+        if let birthdate {
+            date = Date(timeIntervalSince1970: birthdate.timeIntervalSince1970)
+        }
+        return .init(
+            birthdate: date,
+            gender: gender?.toSwiftEnum(),
+            country: country,
+            zip: zip
+        )
     }
 }
 

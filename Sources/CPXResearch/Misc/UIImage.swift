@@ -1,10 +1,3 @@
-//
-//  UIImage.swift
-//  
-//
-//  Created by Daniel Fredrich on 15.02.21.
-//
-
 #if canImport(UIKit)
 import UIKit
 import Foundation

@@ -1,10 +1,3 @@
-//
-//  File.swift
-//  
-//
-//  Created by Daniel Fredrich on 10.02.21.
-//
-
 import Foundation
 import CommonCrypto
 

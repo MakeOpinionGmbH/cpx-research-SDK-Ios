@@ -1,10 +1,3 @@
-//
-//  File.swift
-//  
-//
-//  Created by Daniel Fredrich on 08.02.21.
-//
-
 import Foundation
 
 extension String {
